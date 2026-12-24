@@ -1,4 +1,4 @@
-# Praat mar Frysk
+# Frysklingo
 
 Een app om Fries te leren vanuit het Nederlands: 22 korte lessen langs de elf steden, met geluid, punten, levels en een dagreeks. Werkt ook zonder internet.
 
