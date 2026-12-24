@@ -188,7 +188,14 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b
   else if(b.id==='go')L.state==='done'||L.q[L.i].k==='new'?next():judge()});
 sheet.addEventListener('click',e=>{if(e.target===sheet)sheet.close()});
 
-if(!window.claude&&'serviceWorker' in navigator&&document.querySelector('link[rel=manifest]'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+if(!window.claude&&'serviceWorker' in navigator&&document.querySelector('link[rel=manifest]')){
+  // nieuwe versie: meteen tonen, maar nooit midden in een les
+  const sw=navigator.serviceWorker;let fresh=false;const had=!!sw.controller;
+  const swap=()=>{if(fresh&&!L&&!sheet.open)location.reload()};
+  sw.addEventListener('controllerchange',()=>{if(had){fresh=true;swap()}});
+  document.addEventListener('click',()=>setTimeout(swap,0));
+  sw.register('sw.js',{updateViaCache:'none'}).then(r=>document.addEventListener('visibilitychange',()=>{if(!document.hidden)r.update().catch(()=>{})})).catch(()=>{});
+}
 const boot=d=>{if(d?.L){L=d.L;view=d.view||'route'}render()};
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({L,view}));
 if(hot?.ready)hot.ready(boot);else boot(hot?.data);
