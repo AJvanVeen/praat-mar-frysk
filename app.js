@@ -77,7 +77,7 @@ const route=()=>{const cur=current(),lv=level(),lo=need(lv-1),hi=need(lv),n=COUR
   app.innerHTML=`<main class="route"><div class="wrap" style="margin-block:0"><div class="top"><span class="chip">${st} ${st===1?'dag':'dagen'} op rij</span><span class="chip">${P.xp} punten</span>${!window.claude&&navigator.share?'<button class="chip shr" data-share>Delen</button>':'<claude-share></claude-share>'}</div>
   <div class="hero"><div><h1>Frysklingo</h1><p>${n===11?'Je hebt alle elf steden gehad. Herhaal wat je wilt.':n?`${n} van de 11 steden gehad. Op naar ${COURSE[cur].city}.`:'Leer Fries langs elf steden, te beginnen in Ljouwert.'}</p></div>${BIRD}</div>
   <div class="lvl" role="img" aria-label="Level ${lv}"><i style="width:${Math.max(3,100*(P.xp-lo)/(hi-lo))}%"></i></div><p class="lvlt">Level ${lv}, nog ${hi-P.xp} punten tot level ${lv+1}</p></div>
-  <div class="wrap map" id="map" style="margin-block:22px 0"></div><p class="wrap by">Gebouwd door Arthur van Veen</p></main>${tabs()}`;drawMap()};
+  <div class="wrap map" id="map" style="margin-block:22px 0"></div><p class="wrap by">Powered by Van Veen IT</p></main>${tabs()}`;drawMap()};
 const drawMap=()=>{const m=$('#map');if(!m)return;const W=m.clientWidth,G=164,cur=current();m.style.height=COURSE.length*G+30+'px';
   const X=i=>W*(i%2?.73:.27),Y=i=>i*G+90;
   let d=`M${X(0)} ${Y(0)}`;
